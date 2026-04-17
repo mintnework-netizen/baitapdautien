@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Profile</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #ffe4ec, #ffd6e7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Card */
+.card {
+  background: rgba(255,255,255,0.95);
+  padding: 25px;
+  border-radius: 20px;
+  width: 340px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(255,105,135,0.3);
+}
+
+/* Avatar */
+.avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #ffb6c1;
+  margin-bottom: 10px;
+}
+
+/* Text */
+h2 { color: #ff4d88; }
+.role { color: #777; margin-bottom: 15px; }
+
+/* Buttons */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: bold;
+  color: white;
+}
+
+.facebook {
+  background: linear-gradient(45deg, #ff80aa, #ff4d88);
+}
+
+.telegram {
+  background: #ffb6c1;
+}
+
+.gift {
+  background: #ffc0cb;
+  border: none;
+  cursor: pointer;
+}
+
+/* Form */
+.message-box {
+  margin-top: 15px;
+  text-align: left;
+}
+
+.message-box input,
+.message-box textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.message-box button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #ff80aa;
+  color: white;
+}
+
+/* Sakura */
+.sakura {
+  position: fixed;
+  top: -10px;
+  font-size: 18px;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0.7;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <img class="avatar" src="https://scontent.fhan14-3.fna.fbcdn.net/v/t39.30808-6/665283733_2439798803134824_3622517672672766676_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=1d70fc&_nc_ohc=h5m4CC3rdIsQ7kNvwEhgql1&_nc_oc=Adone4AfgO0LNoXmWdv_OiBy0GYqS6qw4SyJqPFWOax8xnodtNvzHhhKbMc_mVTak1s&_nc_zt=23&_nc_ht=scontent.fhan14-3.fna&_nc_gid=xEAdagl2QJFlaD3-tXUaNw&_nc_ss=7a3a8&oh=00_Af29X1mOLB6mVEeNekaaEDtiU0gooGdqcgHk-vQHanDF1A&oe=69E78F63">
+
+  <h2>Nguyễn Khánh Linh</h2>
+  <p class="role">Nhân viên dịch vụ khách hàng</p>
+
+  <!-- Facebook -->
+  <a class="btn facebook" href="https://www.facebook.com/profile.php?id=100013141836200" target="_blank">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
+      <path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2.3v-2.9h2.3V9.8c0-2.3 1.4-3.6 3.4-3.6.99 0 2.02.18 2.02.18v2.2h-1.14c-1.13 0-1.48.7-1.48 1.42v1.7h2.52l-.4 2.9h-2.12v7A10 10 0 0 0 22 12"/>
+    </svg>
+    Facebook cá nhân
+  </a>
+
+  <!-- Telegram -->
+  <a class="btn telegram" href="https://t.me/Klinh_29999" target="_blank">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
+      <path d="M9.04 15.47l-.39 5.48c.56 0 .8-.24 1.1-.53l2.64-2.53 5.48 4.01c1 .55 1.7.26 1.96-.93l3.56-16.68c.33-1.52-.55-2.11-1.53-1.74L1.43 9.2c-1.48.58-1.46 1.41-.25 1.79l5.87 1.83L19.7 5.9c.58-.36 1.11-.16.67.2"/>
+    </svg>
+    Telegram @Klinh_29999
+  </a>
+
+  <!-- Gift -->
+  <button class="btn gift" id="giftBtn">🎁 Tặng quà</button>
+
+  <!-- Form -->
+  <div class="message-box">
+    <input type="text" id="name" placeholder="Tên của bạn">
+    <textarea id="msg" rows="3" placeholder="Lời yêu thương bạn muốn gửi đến mình"></textarea>
+    <button onclick="sendMsg()">Gửi lời nhắn 💌</button>
+  </div>
+</div>
+
+<script>
+/* Sakura nền */
+setInterval(() => {
+  let s = document.createElement("div");
+  s.className = "sakura";
+  s.innerHTML = "🌸";
+  s.style.left = Math.random() * window.innerWidth + "px";
+  s.style.animationDuration = (4 + Math.random() * 4) + "s";
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 8000);
+}, 300);
+
+/* Firework */
+document.getElementById("giftBtn").addEventListener("click", () => {
+  for (let i = 0; i < 30; i++) {
+    let f = document.createElement("div");
+    f.innerHTML = "🌸";
+    f.style.position = "fixed";
+    f.style.left = "50%";
+    f.style.top = "50%";
+    f.style.fontSize = "20px";
+
+    let x = (Math.random() - 0.5) * 300;
+    let y = (Math.random() - 0.5) * 300;
+
+    f.style.transform = `translate(${x}px, ${y}px)`;
+    f.style.transition = "1s";
+
+    document.body.appendChild(f);
+
+    setTimeout(() => f.style.opacity = 0, 50);
+    setTimeout(() => f.remove(), 1000);
+  }
+});
+
+/* Message */
+function sendMsg() {
+  let name = document.getElementById("name").value.trim();
+  let msg = document.getElementById("msg").value.trim();
+
+  if (!name || !msg) {
+    alert("Nhập đủ thông tin nha 💖");
+    return;
+  }
+
+  let text = `💌 Tin nhắn mới\n👤 ${name}\n📝 ${msg}`;
+
+  let token = "8677062814:AAECKUO2Oot8dTSG9vzl_1OYe6bAbIZu-b0";
+  let chat_id = "7239750601";
+
+  let url = `https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat_id}&text=${encodeURIComponent(text)}`;
+
+  fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  })
+  .then(() => {
+    alert("Đã gửi đến Telegram 💖");
+  })
+  .catch(() => {
+    alert("Gửi thất bại 😢");
+  });
+}
+</script>
+
+</body>
+</html>
